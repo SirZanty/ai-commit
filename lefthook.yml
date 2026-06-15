@@ -1,0 +1,14 @@
+# Lefthook configuration for ggit.
+#
+# Install ggit first (so it's on your PATH):
+#   go build -o ggit ./cmd/ggit && mv ggit ~/.local/bin/
+# Then enable hooks in your repo:
+#   lefthook install
+#
+# Lefthook passes the prepare-commit-msg git arguments positionally:
+#   {1} = path to the commit message file
+#   {2} = commit source (empty | message | template | merge | squash | commit)
+prepare-commit-msg:
+  commands:
+    ggit:
+      run: ggit hook {1} {2}
